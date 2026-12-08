@@ -155,13 +155,13 @@
    ],
    "soldOut": [],
    "images": [
-    "images/new-shoe-mwufg9ur72u.webp"
+    "images/air-jordan-4-mxf2uuoglub.webp"
    ],
    "onSale": false,
    "newRelease": true,
    "hidden": false,
    "desc": "",
-   "bg": "auto"
+   "bg": "clear"
   },
   {
    "id": "aj1-chicago",
@@ -1189,5 +1189,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-08T19:09:45.206Z"
+ "updated": "2026-12-08T19:13:53.899Z"
 }
