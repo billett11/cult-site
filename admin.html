@@ -171,7 +171,7 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
 .bg-pick .bg-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
 .bg-pick .seg{flex:1;min-width:220px}
 .bg-pick .seg button{height:32px}
-#d-photos[data-bg="clear"] .ph{background-color:#0d0e10}
+#d-photos[data-bg="clear"] .ph{background-color:#010204}
 #d-photos[data-bg="white"] .ph{background-color:#fff}
 .pill.bgp{color:var(--txt);border-style:dashed;cursor:default}
 .br-add{display:flex;gap:8px;margin-top:12px}
@@ -442,16 +442,54 @@ async function processImage(file){
   const k=Math.min(1,1400/Math.max(w0,h0)); const w=Math.max(1,Math.round(w0*k)), h=Math.max(1,Math.round(h0*k));
   let blob=null, ext='jpg';
   try{
-    const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d');
-    g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(img,0,0,w,h);
-    blob=await new Promise(r=>c.toBlob(r,'image/webp',.86)); ext='webp';
-    if(!blob||blob.type!=='image/webp'){ blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88)); ext='jpg'; }
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true});
+    g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h);
+    let alpha=false; try{ const d=g.getImageData(0,0,w,h).data; for(let i=3;i<d.length;i+=8) if(d[i]<250){ alpha=true; break; } }catch(e){}
+    blob=await new Promise(r=>c.toBlob(r,'image/webp',.88)); ext='webp';
+    if(!blob||blob.type!=='image/webp'){ // this browser can't make WebP: PNG keeps see-through parts, JPEG for ordinary photos
+      if(alpha){ blob=await new Promise(r=>c.toBlob(r,'image/png')); ext='png'; }
+      else { const c2=document.createElement('canvas'); c2.width=w; c2.height=h; const g2=c2.getContext('2d'); g2.fillStyle='#fff'; g2.fillRect(0,0,w,h); g2.drawImage(c,0,0); blob=await new Promise(r=>c2.toBlob(r,'image/jpeg',.88)); ext='jpg'; } }
   }catch(e){ blob=null; }
   if(!blob){ // couldn't resize — keep the original if it's a web-friendly format
     const m=/^image\/(jpeg|png|webp|gif)$/.exec(file.type); if(!m) throw new Error('decode');
     blob=file; ext={jpeg:'jpg',png:'png',webp:'webp',gif:'gif'}[m[1]];
   }
   return {blob,ext};
+}
+/* ---- background remover for photos shot on plain white/light backgrounds ----
+   Fills inward from the edges through near-white pixels, so white parts inside the shoe stay. */
+async function srcBlob(path){ let b=await getBlob(path); if(!b){ const r=await fetch(path,{cache:'no-store'}); if(!r.ok) throw new Error('load'); b=await r.blob(); } return b; }
+async function cutWhite(path){
+  const img=await decode(await srcBlob(path)); const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0);
+  const id=g.getImageData(0,0,w,h), d=id.data, N=w*h;
+  // sample the border: only treat it as a plain background if most of the edge is light or already clear
+  let edge=0, lightE=0, clearE=0; const lightAt=i=>{ const o=i*4; return d[o+3]>200&&Math.min(d[o],d[o+1],d[o+2])>=222&&Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])<=26; };
+  for(let x=0;x<w;x++) for(const y of [0,h-1]){ const i=y*w+x; edge++; if(d[i*4+3]<40) clearE++; else if(lightAt(i)) lightE++; }
+  for(let y=0;y<h;y++) for(const x of [0,w-1]){ const i=y*w+x; edge++; if(d[i*4+3]<40) clearE++; else if(lightAt(i)) lightE++; }
+  if(clearE/edge>.6) return {status:'already'};
+  if(lightE/edge<.6) return {status:'busy'};
+  const bg=new Uint8Array(N), q=new Int32Array(N); let qh=0, qt=0;
+  const ok=i=>!bg[i]&&(d[i*4+3]<40||lightAt(i));
+  const push=i=>{ if(ok(i)){ bg[i]=1; q[qt++]=i; } };
+  for(let x=0;x<w;x++){ push(x); push((h-1)*w+x); } for(let y=0;y<h;y++){ push(y*w); push(y*w+w-1); }
+  while(qh<qt){ const i=q[qh++], x=i%w; if(x>0) push(i-1); if(x<w-1) push(i+1); if(i>=w) push(i-w); if(i<N-w) push(i+w); }
+  for(let i=0;i<N;i++){ if(bg[i]){ d[i*4+3]=0; continue; }
+    const x=i%w; const n=(x>0&&bg[i-1])+(x<w-1&&bg[i+1])+(i>=w&&bg[i-w])+(i<N-w&&bg[i+w]);
+    if(n){ d[i*4+3]=Math.round(d[i*4+3]*(n>=2?.35:.7)); } } // soften the outline so no white halo is left
+  g.putImageData(id,0,0);
+  let blob=await new Promise(r=>c.toBlob(r,'image/webp',.9)), ext='webp';
+  if(!blob||blob.type!=='image/webp'){ blob=await new Promise(r=>c.toBlob(r,'image/png')); ext='png'; }
+  return {status:'done',blob,ext};
+}
+async function makeTransparent(p,quiet){
+  let done=0, busy=0;
+  for(let k=0;k<p.images.length;k++){ const path=p.images[k];
+    try{ const r=await cutWhite(path); if(r.status==='busy'){ busy++; continue; } if(r.status!=='done') continue;
+      const np=`images/${p.id}-clear-${Date.now().toString(36)}${k}.${r.ext}`; await putBlob(np,r.blob); urls.set(np,URL.createObjectURL(r.blob)); p.images[k]=np; done++; }
+    catch(e){ busy++; } }
+  if(!quiet){ if(done) toast(`Removed the white background from ${done} photo${done>1?'s':''}`); if(busy) toast(`${busy} photo${busy>1?'s have':' has'} a busy background I can’t remove automatically — use a photo on a plain white background, or a transparent PNG`,true); }
+  return {done,busy};
 }
 function photoHelp(heic,other){
   const L=[];
@@ -519,13 +557,13 @@ function paintEdit(){
   $('d-brand').innerHTML=brandOpts(p.brand); $('d-model').innerHTML=modelOpts(p.brand,p.model)+(p.brand?'<option value="__other">Other (type it)…</option>':'');
   document.querySelectorAll('#d-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.bg));
   $('d-photos').dataset.bg=p.bg;
-  $('d-bg-note').textContent={auto:'Auto: see-through photos float on the page, photos with their own background get a white card.',clear:'Transparent: the shoe floats straight on the page. Best for PNG photos with the background removed.',white:'White: the photo sits on a clean white card. Best for photos taken on a white or light background.'}[p.bg];
+  $('d-bg-note').textContent={auto:'Auto: see-through photos float on the page, photos with their own background get a white card.',clear:'Transparent: the shoe floats straight on the page. Plain white backgrounds are removed automatically — or tap ✂ on a photo.',white:'White: the photo sits on a clean white card. Best for photos taken on a white or light background.'}[p.bg];
   $('d-vis').checked=!p.hidden; $('d-sale').checked=p.onSale; $('d-new').checked=p.newRelease;
   const S=data.settings.sale; const saleOn=S&&S.on; $('d-sale-note').textContent=!saleOn?'No sale running — set one up in Shop settings':S.all?`The whole store is on sale (${S.pct}%) — switch to selected pairs in Shop settings`:`Gets ${S.pct}% off during ${S.name}`;
   $('d-saleprice').textContent=saleOn&&(S.all||p.onSale)?R(Math.round(p.price*(100-S.pct)/100)):'—';
   const list=showHalf||p.sizes.some(s=>s.includes('.'))?HALF:WHOLE; const extra=p.sizes.filter(s=>!list.includes(s));
   $('d-sizes').innerHTML=sortSizes([...list,...extra]).map(s=>`<button data-s="${s}" class="${p.soldOut.includes(s)?'so':p.sizes.includes(s)?'av':''}">${s}</button>`).join('');
-  $('d-photos').innerHTML=p.images.map((src,i)=>`<div class="ph${i===0?' main':''}" style="background-image:url('${esc(imgURL(src))}')">${i===0?'<span class="tag">Main</span>':''}<div class="acts">${i>0?`<button data-pi="${i}" data-pa="main" title="Make main photo">★</button>`:''}${i>0?`<button data-pi="${i}" data-pa="left" title="Move left">←</button>`:''}<button data-pi="${i}" data-pa="del" title="Remove">✕</button></div></div>`).join('')+
+  $('d-photos').innerHTML=p.images.map((src,i)=>`<div class="ph${i===0?' main':''}" style="background-image:url('${esc(imgURL(src))}')">${i===0?'<span class="tag">Main</span>':''}<div class="acts">${i>0?`<button data-pi="${i}" data-pa="main" title="Make main photo">★</button>`:''}${i>0?`<button data-pi="${i}" data-pa="left" title="Move left">←</button>`:''}<button data-pi="${i}" data-pa="cut" title="Remove white background">✂</button><button data-pi="${i}" data-pa="del" title="Remove">✕</button></div></div>`).join('')+
     `<div class="drop" id="d-drop">＋ Add photos<br><small>tap or drop here</small></div>`;
 }
 const field=(id,fn)=>$(id).addEventListener('input',e=>{ const p=P(editId); if(!p) return; fn(p,e.target); changed(); if(id==='d-price') paintEdit2(p); });
@@ -534,7 +572,8 @@ field('d-name',(p,t)=>{ p.name=t.value; paintEdit2(p); }); field('d-cw',(p,t)=>{
 field('d-price',(p,t)=>p.price=Math.max(0,Math.round(+t.value||0))); field('d-desc',(p,t)=>p.desc=t.value);
 $('d-brand').onchange=e=>{ const p=P(editId); p.brand=e.target.value; if(!(MAKES[p.brand]||[]).includes(p.model)) p.model=''; changed(); paintEdit(); };
 $('d-model').onchange=e=>{ const p=P(editId); let v=e.target.value; if(v==='__other'){ v=(prompt('Model name (it’s filed under a model on the brand page only if it matches one exactly):',p.model)||'').trim(); } p.model=v; changed(); paintEdit(); };
-$('d-bg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const p=P(editId); p.bg=b.dataset.v; changed(); paintEdit(); });
+$('d-bg').addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return; const p=P(editId); p.bg=b.dataset.v; changed(); paintEdit();
+  if(p.bg==='clear'&&p.images.length){ await makeTransparent(p); changed(); paintEdit(); render(); } });
 $('d-vis').onchange=e=>{ P(editId).hidden=!e.target.checked; changed(); };
 $('d-sale').onchange=e=>{ P(editId).onSale=e.target.checked; changed(); paintEdit(); };
 $('d-new').onchange=e=>{ P(editId).newRelease=e.target.checked; changed(); };
@@ -548,6 +587,11 @@ document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{ const p=P(edit
 $('d-photos').addEventListener('click',e=>{
   if(e.target.closest('#d-drop')){ $('fi-one').click(); return; }
   const b=e.target.closest('[data-pa]'); if(!b) return; const p=P(editId), i=+b.dataset.pi;
+  if(b.dataset.pa==='cut'){ (async()=>{ try{ const r=await cutWhite(p.images[i]);
+      if(r.status==='already') toast('This photo is already transparent');
+      else if(r.status==='busy') toast('The background isn’t plain white, so I can’t remove it automatically',true);
+      else { const np=`images/${p.id}-clear-${Date.now().toString(36)}${i}.${r.ext}`; await putBlob(np,r.blob); urls.set(np,URL.createObjectURL(r.blob)); p.images[i]=np; if(p.bg==='white') p.bg='clear'; changed(); paintEdit(); render(); toast('Background removed'); } }
+    catch(err){ toast('Couldn’t process that photo',true); } })(); return; }
   if(b.dataset.pa==='del') p.images.splice(i,1);
   if(b.dataset.pa==='main') p.images.unshift(p.images.splice(i,1)[0]);
   if(b.dataset.pa==='left'&&i>0) [p.images[i-1],p.images[i]]=[p.images[i],p.images[i-1]];
@@ -555,7 +599,7 @@ $('d-photos').addEventListener('click',e=>{
 $('d-photos').addEventListener('dragover',e=>{ e.preventDefault(); const d=$('d-drop'); d&&d.classList.add('over'); });
 $('d-photos').addEventListener('dragleave',()=>{ const d=$('d-drop'); d&&d.classList.remove('over'); });
 $('d-photos').addEventListener('drop',async e=>{ e.preventDefault(); const p=P(editId); const n=await addPhotos(p,[...e.dataTransfer.files]); if(n){ changed(); paintEdit(); toast(`Added ${n} photo${n>1?'s':''}`); } });
-$('fi-one').onchange=async e=>{ const p=P(editId); const n=await addPhotos(p,[...e.target.files]); e.target.value=''; if(n){ changed(); paintEdit(); toast(`Added ${n} photo${n>1?'s':''}`); } };
+$('fi-one').onchange=async e=>{ const p=P(editId); const n=await addPhotos(p,[...e.target.files]); e.target.value=''; if(n){ if(p.bg==='clear') await makeTransparent(p,true); changed(); paintEdit(); toast(`Added ${n} photo${n>1?'s':''}`); } };
 $('d-dup').onclick=()=>{ const c=dup(P(editId)); changed(); openEdit(c.id); toast('Duplicated — change the colourway and photos'); };
 $('d-del').onclick=()=>{ const p=P(editId); confirmBox('Delete this shoe?',`“${p.name}${p.colourway?' '+p.colourway:''}” will be removed from the site when you publish.`,'Delete',()=>{ data.products=data.products.filter(x=>x!==p); sel.delete(p.id); changed(); closeEdit(); }); };
 function dup(p){ const c=norm(structuredClone(p)); c.id=uniqueId(p.name+' '+p.colourway+' copy'); c.colourway=p.colourway?p.colourway+' (copy)':''; c.hidden=true; data.products.splice(data.products.indexOf(p)+1,0,c); return c; }
@@ -616,7 +660,8 @@ function bulk(k){
     modal(`<h3>Photo background</h3><p class="lead">${lead} Choose how their photos sit on the site.</p><div class="mb">
       <div class="seg" id="m-bg" data-v="clear"><button data-v="auto">Auto</button><button class="on" data-v="clear">Transparent</button><button data-v="white">White</button></div>
       <small style="color:var(--dim)">Auto checks each photo: see-through photos float on the page, others get a white card.</small></div>
-      <div class="mf"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok>Apply</button></div>`,()=>{ v=$('m-bg').dataset.v||'clear'; L.forEach(p=>p.bg=v); changed(); render(); toast(`${n} shoe${n>1?'s':''} set to ${BGN[v]}`); });
+      <div class="mf"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok>Apply</button></div>`,async()=>{ v=$('m-bg').dataset.v||'clear'; L.forEach(p=>p.bg=v); let done=0,busy=0; if(v==='clear'){ toast('Removing white backgrounds…'); for(const p of L){ const r=await makeTransparent(p,true); done+=r.done; busy+=r.busy; } } changed(); render();
+      toast(`${n} shoe${n>1?'s':''} set to ${BGN[v]}${done?` · ${done} background${done>1?'s':''} removed`:''}${busy?` · ${busy} photo${busy>1?'s':''} need a plain background`:''}`,!!busy); });
     return; }
   if(k==='dup'){ const made=L.map(dup); sel=new Set(made.map(p=>p.id)); changed(); render(); toast(`Duplicated ${n} — copies are hidden until you show them`); return; }
   if(k==='del') return confirmBox(`Delete ${n} shoe${n>1?'s':''}?`,'They’ll be removed from the site when you publish. You can still discard changes before publishing.','Delete',()=>{ data.products=data.products.filter(p=>!sel.has(p.id)); sel.clear(); changed(); render(); toast(`Deleted ${n}`); });
