@@ -38,7 +38,8 @@
      "Air Jordan 11",
      "Air Jordan 12",
      "Air Jordan 13"
-    ]
+    ],
+    "tile": "images/brand-jordan-mxf2lm39.webp"
    },
    {
     "name": "New Balance",
@@ -159,7 +160,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj1-chicago",
@@ -183,7 +185,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj3-white-cement",
@@ -207,7 +210,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj4-bred",
@@ -231,7 +235,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj5-raging-bull",
@@ -255,7 +260,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj6-carmine",
@@ -279,7 +285,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj11-concord",
@@ -303,7 +310,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "nike-aj1-royal",
@@ -327,7 +335,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "nb-retro-beige",
@@ -351,7 +360,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "nb-suede-grey",
@@ -375,7 +385,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "adi-samba-og",
@@ -399,7 +410,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "adi-knit-maroon",
@@ -423,7 +435,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "puma-suede-navy",
@@ -447,7 +460,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "asics-gel-silver",
@@ -471,7 +485,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "asics-gel-gold",
@@ -495,7 +510,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "salomon-trail-black",
@@ -519,7 +535,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "converse-chuck70-hi",
@@ -543,7 +560,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "vans-old-skool",
@@ -567,7 +585,8 @@
    "onSale": false,
    "newRelease": false,
    "hidden": false,
-   "desc": ""
+   "desc": "",
+   "bg": "auto"
   },
   {
    "id": "aj-1",
@@ -591,7 +610,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 1 (I) in the colourway pictured. Model first released in 1985."
+   "desc": "Air Jordan 1 (I) in the colourway pictured. Model first released in 1985.",
+   "bg": "auto"
   },
   {
    "id": "aj-2",
@@ -615,7 +635,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 2 (II) in the colourway pictured. Model first released in 1986."
+   "desc": "Air Jordan 2 (II) in the colourway pictured. Model first released in 1986.",
+   "bg": "auto"
   },
   {
    "id": "aj-3",
@@ -639,7 +660,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 3 (III) in the colourway pictured. Model first released in 1988."
+   "desc": "Air Jordan 3 (III) in the colourway pictured. Model first released in 1988.",
+   "bg": "auto"
   },
   {
    "id": "aj-4",
@@ -663,7 +685,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 4 (IV) in the colourway pictured. Model first released in 1989."
+   "desc": "Air Jordan 4 (IV) in the colourway pictured. Model first released in 1989.",
+   "bg": "auto"
   },
   {
    "id": "aj-5",
@@ -687,7 +710,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 5 (V) in the colourway pictured. Model first released in 1990."
+   "desc": "Air Jordan 5 (V) in the colourway pictured. Model first released in 1990.",
+   "bg": "auto"
   },
   {
    "id": "aj-6",
@@ -711,7 +735,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 6 (VI) in the colourway pictured. Model first released in 1991."
+   "desc": "Air Jordan 6 (VI) in the colourway pictured. Model first released in 1991.",
+   "bg": "auto"
   },
   {
    "id": "aj-7",
@@ -735,7 +760,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 7 (VII) in the colourway pictured. Model first released in 1992."
+   "desc": "Air Jordan 7 (VII) in the colourway pictured. Model first released in 1992.",
+   "bg": "auto"
   },
   {
    "id": "aj-8",
@@ -759,7 +785,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 8 (VIII) in the colourway pictured. Model first released in 1993."
+   "desc": "Air Jordan 8 (VIII) in the colourway pictured. Model first released in 1993.",
+   "bg": "auto"
   },
   {
    "id": "aj-9",
@@ -783,7 +810,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 9 (IX) in the colourway pictured. Model first released in 1993."
+   "desc": "Air Jordan 9 (IX) in the colourway pictured. Model first released in 1993.",
+   "bg": "auto"
   },
   {
    "id": "aj-10",
@@ -807,7 +835,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 10 (X) in the colourway pictured. Model first released in 1994."
+   "desc": "Air Jordan 10 (X) in the colourway pictured. Model first released in 1994.",
+   "bg": "auto"
   },
   {
    "id": "aj-11",
@@ -831,7 +860,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 11 (XI) in the colourway pictured. Model first released in 1995."
+   "desc": "Air Jordan 11 (XI) in the colourway pictured. Model first released in 1995.",
+   "bg": "auto"
   },
   {
    "id": "aj-12",
@@ -855,7 +885,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 12 (XII) in the colourway pictured. Model first released in 1996."
+   "desc": "Air Jordan 12 (XII) in the colourway pictured. Model first released in 1996.",
+   "bg": "auto"
   },
   {
    "id": "aj-13",
@@ -879,7 +910,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 13 (XIII) in the colourway pictured. Model first released in 1997."
+   "desc": "Air Jordan 13 (XIII) in the colourway pictured. Model first released in 1997.",
+   "bg": "auto"
   },
   {
    "id": "aj-14",
@@ -903,7 +935,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 14 (XIV) in the colourway pictured. Model first released in 1998."
+   "desc": "Air Jordan 14 (XIV) in the colourway pictured. Model first released in 1998.",
+   "bg": "auto"
   },
   {
    "id": "aj-15",
@@ -927,7 +960,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 15 (XV) in the colourway pictured. Model first released in 1999."
+   "desc": "Air Jordan 15 (XV) in the colourway pictured. Model first released in 1999.",
+   "bg": "auto"
   },
   {
    "id": "aj-16",
@@ -951,7 +985,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 16 (XVI) in the colourway pictured. Model first released in 2001."
+   "desc": "Air Jordan 16 (XVI) in the colourway pictured. Model first released in 2001.",
+   "bg": "auto"
   },
   {
    "id": "aj-17",
@@ -975,7 +1010,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 17 (XVII) in the colourway pictured. Model first released in 2002."
+   "desc": "Air Jordan 17 (XVII) in the colourway pictured. Model first released in 2002.",
+   "bg": "auto"
   },
   {
    "id": "aj-18",
@@ -999,7 +1035,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 18 (XVIII) in the colourway pictured. Model first released in 2003."
+   "desc": "Air Jordan 18 (XVIII) in the colourway pictured. Model first released in 2003.",
+   "bg": "auto"
   },
   {
    "id": "aj-19",
@@ -1023,7 +1060,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 19 (XIX) in the colourway pictured. Model first released in 2004."
+   "desc": "Air Jordan 19 (XIX) in the colourway pictured. Model first released in 2004.",
+   "bg": "auto"
   },
   {
    "id": "aj-20",
@@ -1047,7 +1085,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 20 (XX) in the colourway pictured. Model first released in 2005."
+   "desc": "Air Jordan 20 (XX) in the colourway pictured. Model first released in 2005.",
+   "bg": "auto"
   },
   {
    "id": "aj-21",
@@ -1071,7 +1110,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 21 (XXI) in the colourway pictured. Model first released in 2006."
+   "desc": "Air Jordan 21 (XXI) in the colourway pictured. Model first released in 2006.",
+   "bg": "auto"
   },
   {
    "id": "aj-22",
@@ -1095,7 +1135,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 22 (XXII) in the colourway pictured. Model first released in 2007."
+   "desc": "Air Jordan 22 (XXII) in the colourway pictured. Model first released in 2007.",
+   "bg": "auto"
   },
   {
    "id": "aj-23",
@@ -1119,7 +1160,8 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan 23 (XXIII) in the colourway pictured. Model first released in 2008."
+   "desc": "Air Jordan 23 (XXIII) in the colourway pictured. Model first released in 2008.",
+   "bg": "auto"
   },
   {
    "id": "aj-dub-zero",
@@ -1143,8 +1185,9 @@
    "onSale": false,
    "newRelease": true,
    "hidden": false,
-   "desc": "Air Jordan Dub Zero in the colourway pictured. Model first released in 2005."
+   "desc": "Air Jordan Dub Zero in the colourway pictured. Model first released in 2005.",
+   "bg": "auto"
   }
  ],
- "updated": "2026-11-24T08:45:12.969Z"
+ "updated": "2026-12-08T19:08:27.737Z"
 }
