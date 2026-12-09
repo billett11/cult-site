@@ -1231,7 +1231,9 @@
     "12"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-af1-triple-white-fit-mxgqytu60.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
@@ -1257,7 +1259,9 @@
     "12"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-af1-triple-black-fit-mxgr23s80.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
@@ -4171,5 +4175,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-09T23:05:28.456Z"
+ "updated": "2026-12-09T23:19:06.813Z"
 }
