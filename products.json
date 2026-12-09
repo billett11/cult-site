@@ -1235,7 +1235,7 @@
     "images/nike-af1-triple-white-fit-mxgqytu60.webp"
    ],
    "onSale": false,
-   "newRelease": false,
+   "newRelease": true,
    "trending": false,
    "hidden": false,
    "desc": "Nike Air Force 1 '07 \"Triple White\".",
@@ -1263,7 +1263,7 @@
     "images/nike-af1-triple-black-fit-mxgr23s80.webp"
    ],
    "onSale": false,
-   "newRelease": false,
+   "newRelease": true,
    "trending": false,
    "hidden": false,
    "desc": "Nike Air Force 1 '07 \"Triple Black\".",
@@ -4175,5 +4175,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-09T23:20:34.339Z"
+ "updated": "2026-12-09T23:22:05.930Z"
 }
