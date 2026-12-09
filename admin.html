@@ -193,6 +193,20 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
   .state{order:5;width:100%}
   .hd .btn .lbl{display:none}
 }
+
+.pill.trd.on{background:rgba(255,140,60,.16);color:#ffb37a;border-color:rgba(255,140,60,.4)}
+.ph .acts{flex-wrap:wrap;justify-content:flex-end}
+.cr-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(#2a2d31 0 25%,#1f2225 0 50%) 0 0/20px 20px;touch-action:none}
+.cr-wrap canvas{display:block;width:100%;height:auto;cursor:grab}
+.cr-wrap canvas:active{cursor:grabbing}
+.cr-g{position:absolute;left:7%;right:7%;top:16%;bottom:10%;border:1.5px dashed rgba(51,224,122,.7);border-radius:6px;pointer-events:none}
+.cr-g::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:2px solid rgba(51,224,122,.9)}
+.rv-row{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.rv-st{display:flex;align-items:center;gap:2px}
+.rv-st button{font-size:20px;line-height:1;color:#555;padding:2px}
+.rv-st button.on{color:#33e07a;text-shadow:0 0 8px rgba(51,224,122,.6)}
+.rv-st .sp{flex:1}
+@media (max-width:700px){ #b-reviews span{display:none} }
 </style>
 </head>
 <body>
@@ -201,6 +215,7 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
   <div class="sp"></div>
   <div class="state" id="state"><b></b><span>Loading…</span></div>
   <button class="btn" id="b-brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span class="lbl">Brands</span></button>
+  <button class="btn" id="b-reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Reviews</span></button>
   <button class="btn" id="b-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span class="lbl">Shop settings</span></button>
   <div class="menu">
     <button class="btn pri" id="b-publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Publish</button>
@@ -222,7 +237,7 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
     <select class="in" id="f-brand"><option value="">All brands</option></select>
     <select class="in" id="f-show">
       <option value="">All products</option><option value="visible">Visible on site</option><option value="hidden">Hidden</option>
-      <option value="sale">On sale</option><option value="new">New releases</option><option value="sold">Has sold-out sizes</option>
+      <option value="sale">On sale</option><option value="new">New releases</option><option value="trend">Trending</option><option value="sold">Has sold-out sizes</option>
       <option value="nophoto">No photo yet</option>
     </select>
     <button class="btn pri" id="b-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add shoe</button>
@@ -247,6 +262,8 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
   <button class="btn sm" data-bulk="price">Price</button>
   <button class="btn sm" data-bulk="sale">Sale</button>
   <button class="btn sm" data-bulk="new">New release</button>
+  <button class="btn sm" data-bulk="trend">Trending</button>
+  <button class="btn sm" data-bulk="fit">Auto-fit photos</button>
   <button class="btn sm" data-bulk="sizes">Sizes</button>
   <button class="btn sm" data-bulk="brand">Brand / model</button>
   <button class="btn sm" data-bulk="show">Show / hide</button>
@@ -282,6 +299,7 @@ body.dropping main{outline:2px dashed var(--a);outline-offset:-6px;border-radius
     <div class="sw"><div><b>Show on the website</b><small>Turn off to hide it without deleting it</small></div><label class="tog"><input type="checkbox" id="d-vis"><i></i></label></div>
     <div class="sw"><div><b>On sale</b><small id="d-sale-note">Gets the sale discount</small></div><label class="tog"><input type="checkbox" id="d-sale"><i></i></label></div>
     <div class="sw"><div><b>New release</b><small>Also shows under New releases on the home page</small></div><label class="tog"><input type="checkbox" id="d-new"><i></i></label></div>
+    <div class="sw"><div><b>Trending</b><small>Shows in the “Trending now” row on the home page</small></div><label class="tog"><input type="checkbox" id="d-trend"><i></i></label></div>
     <div class="f"><span>Product code</span><input class="in" id="d-id" readonly style="color:var(--dim)"><small>Used in links and orders. Set automatically.</small></div>
   </div>
   <div class="df"><button class="btn" id="d-dup">Duplicate</button><button class="btn danger" id="d-del">Delete</button><span class="sp"></span><button class="btn pri" id="d-done">Done</button></div>
@@ -330,7 +348,7 @@ let sel=new Set(), editId=null, dirty=false, showHalf=false;
 const P=id=>data.products.find(p=>p.id===id);
 const norm=p=>({id:p.id,brand:p.brand||'',model:p.model||'',name:p.name||'',colourway:p.colourway||'',price:Math.max(0,Math.round(+p.price||0)),
   sizes:sortSizes(p.sizes||[]),soldOut:sortSizes((p.soldOut||[]).filter(s=>(p.sizes||[]).map(String).includes(String(s)))),images:(p.images||[]).slice(),
-  onSale:!!p.onSale,newRelease:!!p.newRelease,hidden:!!p.hidden,desc:p.desc||'',bg:['clear','white'].includes(p.bg)?p.bg:'auto'});
+  onSale:!!p.onSale,newRelease:!!p.newRelease,trending:!!p.trending,hidden:!!p.hidden,desc:p.desc||'',bg:['clear','white'].includes(p.bg)?p.bg:'auto'});
 const BGN={auto:'Auto',clear:'Transparent',white:'White'};
 const snapshot=()=>JSON.stringify({settings:data.settings,products:data.products.map(norm)});
 let saveT=null;
@@ -360,7 +378,7 @@ function filtered(){
   const q=$('q').value.trim().toLowerCase(), fb=$('f-brand').value, fs=$('f-show').value;
   return data.products.filter(p=>{
     if(fb==='-'?p.brand:fb&&p.brand!==fb) return false;
-    if(fs==='visible'&&p.hidden||fs==='hidden'&&!p.hidden||fs==='sale'&&!p.onSale||fs==='new'&&!p.newRelease||fs==='sold'&&!p.soldOut.length||fs==='nophoto'&&p.images.length) return false;
+    if(fs==='visible'&&p.hidden||fs==='hidden'&&!p.hidden||fs==='sale'&&!p.onSale||fs==='new'&&!p.newRelease||fs==='trend'&&!p.trending||fs==='sold'&&!p.soldOut.length||fs==='nophoto'&&p.images.length) return false;
     if(q&&!q.split(/\s+/).every(w=>(p.name+' '+p.colourway+' '+p.model+' '+p.brand+' '+p.id).toLowerCase().includes(w))) return false;
     return true; });
 }
@@ -383,7 +401,7 @@ function render(){
     <span class="c-br"><select class="cell-in" data-f="brand">${brandOpts(p.brand)}</select><select class="cell-in mobile-md" data-f="model" style="display:none">${modelOpts(p.brand,p.model)}</select></span>
     <span class="c-md"><select class="cell-in" data-f="model">${modelOpts(p.brand,p.model)}</select></span>
     <span class="c-sz">${sizeSummary(p)}</span>
-    <span class="c-tg tg"><button class="pill${p.hidden?' on off':' on'}" data-t="hidden">${p.hidden?'Hidden':'Visible'}</button><button class="pill sale${p.onSale?' on':''}" data-t="onSale">Sale</button><button class="pill${p.newRelease?' on':''}" data-t="newRelease">New</button>${p.bg!=='auto'?`<span class="pill bgp" title="Photo background">${BGN[p.bg]}</span>`:''}</span>
+    <span class="c-tg tg"><button class="pill${p.hidden?' on off':' on'}" data-t="hidden">${p.hidden?'Hidden':'Visible'}</button><button class="pill sale${p.onSale?' on':''}" data-t="onSale">Sale</button><button class="pill${p.newRelease?' on':''}" data-t="newRelease">New</button><button class="pill trd${p.trending?' on':''}" data-t="trending">Trending</button>${p.bg!=='auto'?`<span class="pill bgp" title="Photo background">${BGN[p.bg]}</span>`:''}</span>
     <span class="c-ed"><button class="ic" data-edit aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button></span>
    </div>`).join(''):`<div class="empty">${n?'No shoes match your search.':'No shoes yet. Tap <b>Add shoe</b> or <b>Add from photos</b> to start.'}</div>`);
   if(matchMedia('(max-width:1100px)').matches) document.querySelectorAll('.mobile-md').forEach(e=>e.style.display='');
@@ -558,12 +576,12 @@ function paintEdit(){
   document.querySelectorAll('#d-bg button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.bg));
   $('d-photos').dataset.bg=p.bg;
   $('d-bg-note').textContent={auto:'Auto: see-through photos float on the page, photos with their own background get a white card.',clear:'Transparent: the shoe floats straight on the page. Plain white backgrounds are removed automatically — or tap ✂ on a photo.',white:'White: the photo sits on a clean white card. Best for photos taken on a white or light background.'}[p.bg];
-  $('d-vis').checked=!p.hidden; $('d-sale').checked=p.onSale; $('d-new').checked=p.newRelease;
+  $('d-vis').checked=!p.hidden; $('d-sale').checked=p.onSale; $('d-new').checked=p.newRelease; $('d-trend').checked=!!p.trending;
   const S=data.settings.sale; const saleOn=S&&S.on; $('d-sale-note').textContent=!saleOn?'No sale running — set one up in Shop settings':S.all?`The whole store is on sale (${S.pct}%) — switch to selected pairs in Shop settings`:`Gets ${S.pct}% off during ${S.name}`;
   $('d-saleprice').textContent=saleOn&&(S.all||p.onSale)?R(Math.round(p.price*(100-S.pct)/100)):'—';
   const list=showHalf||p.sizes.some(s=>s.includes('.'))?HALF:WHOLE; const extra=p.sizes.filter(s=>!list.includes(s));
   $('d-sizes').innerHTML=sortSizes([...list,...extra]).map(s=>`<button data-s="${s}" class="${p.soldOut.includes(s)?'so':p.sizes.includes(s)?'av':''}">${s}</button>`).join('');
-  $('d-photos').innerHTML=p.images.map((src,i)=>`<div class="ph${i===0?' main':''}" style="background-image:url('${esc(imgURL(src))}')">${i===0?'<span class="tag">Main</span>':''}<div class="acts">${i>0?`<button data-pi="${i}" data-pa="main" title="Make main photo">★</button>`:''}${i>0?`<button data-pi="${i}" data-pa="left" title="Move left">←</button>`:''}<button data-pi="${i}" data-pa="cut" title="Remove white background">✂</button><button data-pi="${i}" data-pa="del" title="Remove">✕</button></div></div>`).join('')+
+  $('d-photos').innerHTML=p.images.map((src,i)=>`<div class="ph${i===0?' main':''}" style="background-image:url('${esc(imgURL(src))}')">${i===0?'<span class="tag">Main</span>':''}<div class="acts">${i>0?`<button data-pi="${i}" data-pa="main" title="Make main photo">★</button>`:''}${i>0?`<button data-pi="${i}" data-pa="left" title="Move left">←</button>`:''}<button data-pi="${i}" data-pa="crop" title="Crop &amp; size">⤢</button><button data-pi="${i}" data-pa="flip" title="Flip left / right">⇋</button><button data-pi="${i}" data-pa="cut" title="Remove white background">✂</button><button data-pi="${i}" data-pa="del" title="Remove">✕</button></div></div>`).join('')+
     `<div class="drop" id="d-drop">＋ Add photos<br><small>tap or drop here</small></div>`;
 }
 const field=(id,fn)=>$(id).addEventListener('input',e=>{ const p=P(editId); if(!p) return; fn(p,e.target); changed(); if(id==='d-price') paintEdit2(p); });
@@ -577,6 +595,7 @@ $('d-bg').addEventListener('click',async e=>{ const b=e.target.closest('button')
 $('d-vis').onchange=e=>{ P(editId).hidden=!e.target.checked; changed(); };
 $('d-sale').onchange=e=>{ P(editId).onSale=e.target.checked; changed(); paintEdit(); };
 $('d-new').onchange=e=>{ P(editId).newRelease=e.target.checked; changed(); };
+$('d-trend').onchange=e=>{ P(editId).trending=e.target.checked; changed(); render(); };
 $('d-sizes').addEventListener('click',e=>{ const b=e.target.closest('[data-s]'); if(!b) return; const p=P(editId), s=b.dataset.s;
   if(!p.sizes.includes(s)) p.sizes=sortSizes([...p.sizes,s]); else if(!p.soldOut.includes(s)) p.soldOut=sortSizes([...p.soldOut,s]); else { p.sizes=p.sizes.filter(x=>x!==s); p.soldOut=p.soldOut.filter(x=>x!==s); }
   changed(); paintEdit(); });
@@ -592,6 +611,8 @@ $('d-photos').addEventListener('click',e=>{
       else if(r.status==='busy') toast('The background isn’t plain white, so I can’t remove it automatically',true);
       else { const np=`images/${p.id}-clear-${Date.now().toString(36)}${i}.${r.ext}`; await putBlob(np,r.blob); urls.set(np,URL.createObjectURL(r.blob)); p.images[i]=np; if(p.bg==='white') p.bg='clear'; changed(); paintEdit(); render(); toast('Background removed'); } }
     catch(err){ toast('Couldn’t process that photo',true); } })(); return; }
+  if(b.dataset.pa==='crop'){ cropEditor(p,i); return; }
+  if(b.dataset.pa==='flip'){ (async()=>{ try{ await fitPhoto(p,i,{flipOnly:true}); changed(); paintEdit(); render(); toast('Photo flipped'); }catch(e){ toast('Couldn’t process that photo',true); } })(); return; }
   if(b.dataset.pa==='del') p.images.splice(i,1);
   if(b.dataset.pa==='main') p.images.unshift(p.images.splice(i,1)[0]);
   if(b.dataset.pa==='left'&&i>0) [p.images[i-1],p.images[i]]=[p.images[i],p.images[i-1]];
@@ -634,9 +655,10 @@ function bulk(k){
       const rnd=v=>rd===99?Math.max(99,Math.round((v+1)/100)*100-1):Math.round(v/rd)*rd;
       L.forEach(p=>{ let v=p.price; if(mode==='set') v=a; else { const d=unit==='%'?p.price*a/100:a; v=mode==='up'?p.price+d:p.price-d; } p.price=Math.max(0,rnd(v)); });
       changed(); render(); toast(`Updated ${n} price${n>1?'s':''}`); });
-  if(k==='sale'||k==='new'||k==='show'){ const key={sale:'onSale',new:'newRelease',show:'hidden'}[k]; const lab={sale:['Put on sale','Take off sale'],new:['Mark as new release','Remove from new releases'],show:['Show on site','Hide from site']}[k];
+  if(k==='fit'){ return modal(`<h3>Auto-fit photos</h3><p class="lead">${lead} Every photo is trimmed and centred on the same size canvas, so all shoes line up at the same size on the site.</p><div class="mf"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok>Auto-fit ${n>1?'all':''}</button></div>`,async()=>{ let d=0,f=0; toast('Fitting photos…'); for(const p of L){ for(let i=0;i<p.images.length;i++){ try{ await fitPhoto(p,i,{auto:true}); d++; }catch(e){ f++; } } } changed(); render(); toast(`Auto-fitted ${d} photo${d===1?'':'s'}${f?` · ${f} couldn’t be read`:''}`,!!f); }); }
+  if(k==='sale'||k==='new'||k==='show'||k==='trend'){ const key={sale:'onSale',new:'newRelease',show:'hidden',trend:'trending'}[k]; const lab={sale:['Put on sale','Take off sale'],new:['Mark as new release','Remove from new releases'],show:['Show on site','Hide from site'],trend:['Mark as trending','Remove from trending']}[k];
     const S=data.settings.sale; const note=k==='sale'&&S.all?'<p class="lead" style="color:var(--amber)">Your sale currently covers the whole store. Putting pairs on sale here also switches it to “selected pairs only”.</p>':'';
-    return modal(`<h3>${k==='sale'?'Sale':k==='new'?'New releases':'Show or hide'}</h3><p class="lead">${lead}</p>${note}<div class="mf"><button class="btn" data-x>Cancel</button><button class="btn" id="m-b">${lab[1]}</button><button class="btn pri" data-ok>${lab[0]}</button></div>`,()=>{
+    return modal(`<h3>${k==='sale'?'Sale':k==='new'?'New releases':k==='trend'?'Trending':'Show or hide'}</h3><p class="lead">${lead}</p>${note}<div class="mf"><button class="btn" data-x>Cancel</button><button class="btn" id="m-b">${lab[1]}</button><button class="btn pri" data-ok>${lab[0]}</button></div>`,()=>{
       L.forEach(p=>p[key]=k==='show'?false:true); if(k==='sale'&&S.all){ S.all=false; } changed(); render(); toast('Done'); }), $('m-b').onclick=()=>{ L.forEach(p=>p[key]=k==='show'); changed(); render(); closeModal(); toast('Done'); }; }
   if(k==='sizes'){ let mode='set';
     const grid=()=>`<div class="sizes" id="m-sz">${(showHalf?HALF:WHOLE).map(s=>`<button data-s="${s}" class="${mode==='set'&&STD.includes(s)?'av':''}">${s}</button>`).join('')}</div>`;
@@ -735,8 +757,7 @@ $('b-settings').onclick=()=>{ const S=data.settings, s=S.sale||{}; const G=JSON.
     <div class="g2"><label class="f"><span>Sale name</span><input class="in" id="s-name" value="${esc(s.name||'Black Friday')}"></label><label class="f"><span>Discount %</span><input class="in" id="s-pct" type="number" min="1" max="90" value="${s.pct||15}"></label></div>
     <label class="f"><span>Ends</span><input class="in" id="s-end" type="datetime-local" value="${toLocalInput(s.ends||'2026-11-30T23:59:59+02:00')}"></label>
     <div class="f"><span>Applies to</span><div class="seg" id="s-all" data-v="${s.all?'all':'sel'}"><button data-v="all" class="${s.all?'on':''}">Whole store</button><button data-v="sel" class="${s.all?'':'on'}">Only pairs marked “Sale”</button></div></div>
-    <div class="g2"><label class="f"><span>Free delivery over (R)</span><input class="in" id="s-free" type="number" min="0" value="${S.freeOver??''}"></label><label class="f"><span>Delivery fee (R)</span><input class="in" id="s-fee" type="number" min="0" placeholder="Blank = confirm on WhatsApp" value="${S.deliveryFee??''}"></label></div>
-    <label class="f"><span>Return window (days)</span><input class="in" id="s-ret" type="number" min="0" value="${S.returnsDays??7}"></label>
+    <small style="color:var(--dim)">Delivery and returns are discussed with each customer on WhatsApp, so the site doesn’t show delivery prices or a returns policy.</small>
     <hr style="border:0;border-top:1px solid var(--line)">
     <b>One-click publishing (GitHub)</b><small style="color:var(--dim)">Saved only on this device. Leave blank to keep using “Download site”.</small>
     <label class="f"><span>GitHub repository</span><input class="in" id="g-repo" placeholder="e.g. lylebillett/cult-site" value="${esc(G.repo||'')}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
@@ -746,7 +767,7 @@ $('b-settings').onclick=()=>{ const S=data.settings, s=S.sale||{}; const G=JSON.
       const pct=Math.round(+$('s-pct').value); if($('s-on').checked&&!(pct>0&&pct<91)){ toast('Discount must be 1–90%',true); return false; }
       const end=new Date($('s-end').value);
       S.sale={on:$('s-on').checked,name:$('s-name').value.trim()||'Sale',pct:pct||15,ends:isNaN(end)?s.ends:end.toISOString(),all:$('s-all').dataset.v==='all'};
-      S.freeOver=$('s-free').value===''?null:Math.round(+$('s-free').value); S.deliveryFee=$('s-fee').value===''?null:Math.round(+$('s-fee').value); S.returnsDays=Math.round(+$('s-ret').value||0);
+      S.freeOver=null; S.deliveryFee=null; S.returnsDays=0;
       saveGH();
       changed(); render(); toast('Settings saved'); });
   const saveGH=()=>localStorage.setItem('cult-github',JSON.stringify({repo:cleanRepo($('g-repo').value),token:$('g-tok').value.trim()}));
@@ -763,10 +784,85 @@ $('b-settings').onclick=()=>{ const S=data.settings, s=S.sale||{}; const G=JSON.
     catch(e){ toast(ghErr(e),true); } b.disabled=false; b.textContent='Test connection'; };
 };
 
+
+/* ---------------- photo sizing: crop, auto-fit, flip ----------------
+   Every photo can be placed on the same 1600×1000 canvas so all shoes appear the same size on the site. */
+const FW=1600, FH=1000;
+function shoeBox(img){ // bounding box of the shoe (ignores a transparent or plain background)
+  const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height; const k=Math.min(1,500/Math.max(w,h)); const sw=Math.max(1,Math.round(w*k)), sh=Math.max(1,Math.round(h*k));
+  const c=document.createElement('canvas'); c.width=sw; c.height=sh; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0,sw,sh);
+  const d=g.getImageData(0,0,sw,sh).data; let ea=0,n=0,r=0,gg=0,b=0;
+  const edge=(x,y)=>{ const o=(y*sw+x)*4; n++; if(d[o+3]<40) ea++; else { r+=d[o]; gg+=d[o+1]; b+=d[o+2]; } };
+  for(let x=0;x<sw;x++){ edge(x,0); edge(x,sh-1); } for(let y=0;y<sh;y++){ edge(0,y); edge(sw-1,y); }
+  const clear=ea/n>.5, on=n-ea||1, bg=[r/on,gg/on,b/on];
+  let x0=sw,y0=sh,x1=-1,y1=-1;
+  for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){ const o=(y*sw+x)*4; let fg;
+    if(clear) fg=d[o+3]>28; else fg=d[o+3]>28&&(Math.abs(d[o]-bg[0])+Math.abs(d[o+1]-bg[1])+Math.abs(d[o+2]-bg[2]))>42;
+    if(fg){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<0) return {x:0,y:0,w,h,clear,bg};
+  const pad=2; return {x:Math.max(0,(x0-pad)/k),y:Math.max(0,(y0-pad)/k),w:Math.min(w,(x1-x0+1+pad*2)/k),h:Math.min(h,(y1-y0+1+pad*2)/k),clear,bg}; }
+function autoPlace(img,box){ // shoe fills 86% of the width or 74% of the height, sitting a little below centre
+  const s=Math.min(FW*.86/box.w,FH*.74/box.h); const cx=box.x+box.w/2, cy=box.y+box.h/2;
+  return {s,x:FW/2-cx*s,y:FH*.53-cy*s}; }
+function renderPlaced(img,st,W,H,fill){ const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); const k=W/FW;
+  if(fill){ g.fillStyle=fill; g.fillRect(0,0,W,H); }
+  g.save(); g.scale(k,k); if(st.flip){ g.translate(FW,0); g.scale(-1,1); } g.translate(st.x,st.y); g.scale(st.s,st.s); g.drawImage(img,0,0); g.restore(); return c; }
+async function savePlaced(p,i,img,st,box){
+  const fill=box&&!box.clear?`rgb(${box.bg.map(v=>Math.round(v)).join(',')})`:null;
+  const c=renderPlaced(img,st,FW,FH,fill);
+  let blob=await new Promise(r=>c.toBlob(r,'image/webp',.9)), ext='webp';
+  if(!blob||blob.type!=='image/webp'){ blob=await new Promise(r=>c.toBlob(r,fill?'image/jpeg':'image/png',.9)); ext=fill?'jpg':'png'; }
+  const np=`images/${p.id}-fit-${Date.now().toString(36)}${i}.${ext}`; await putBlob(np,blob); urls.set(np,URL.createObjectURL(blob)); p.images[i]=np; }
+async function fitPhoto(p,i,o={}){ const img=await decode(await srcBlob(p.images[i])); const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+  if(o.flipOnly){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); g.translate(w,0); g.scale(-1,1); g.drawImage(img,0,0);
+    const box=shoeBox(img); let blob=await new Promise(r=>c.toBlob(r,'image/webp',.92)), ext='webp'; if(!blob||blob.type!=='image/webp'){ blob=await new Promise(r=>c.toBlob(r,box.clear?'image/png':'image/jpeg',.92)); ext=box.clear?'png':'jpg'; }
+    const np=`images/${p.id}-flip-${Date.now().toString(36)}${i}.${ext}`; await putBlob(np,blob); urls.set(np,URL.createObjectURL(blob)); p.images[i]=np; return; }
+  const box=shoeBox(img); await savePlaced(p,i,img,{...autoPlace(img,box),flip:!!o.flip},box); }
+async function cropEditor(p,i){
+  let img; try{ img=await decode(await srcBlob(p.images[i])); }catch(e){ toast('Couldn’t open that photo',true); return; }
+  const box=shoeBox(img); let st={...autoPlace(img,box),flip:false}; const st0={...st};
+  modal(`<h3>Crop &amp; size</h3><p class="lead">Drag to move, use the slider (or scroll) to zoom. The dashed guides show where shoes sit on the site — line the shoe up with them so every pair looks the same size.</p>
+    <div class="mb"><div class="cr-wrap" id="cr-wrap"><canvas id="cr-c" width="800" height="500"></canvas><i class="cr-g"></i></div>
+    <label class="f"><span>Zoom</span><input type="range" id="cr-z" min="10" max="400" value="100"></label>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="cr-auto" type="button">✨ Auto-fit</button><button class="btn sm" id="cr-flip" type="button">⇋ Flip left / right</button><button class="btn sm" id="cr-reset" type="button">Reset</button></div></div>
+    <div class="mf"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok>Save photo</button></div>`,async()=>{ await savePlaced(p,i,img,st,box); changed(); paintEdit(); render(); toast('Photo saved'); });
+  const cv=$('cr-c'), g=cv.getContext('2d'); const base=st.s; const zz=$('cr-z');
+  const draw=()=>{ g.clearRect(0,0,800,500); if(!box.clear){ g.fillStyle=`rgb(${box.bg.map(v=>Math.round(v)).join(',')})`; g.fillRect(0,0,800,500); }
+    g.drawImage(renderPlaced(img,st,800,500,null),0,0); zz.value=Math.round(st.s/base*100); };
+  const zoomAt=(ns,cx,cy)=>{ ns=Math.max(base*.1,Math.min(base*4,ns)); const fx=st.flip?FW-cx:cx; st.x=fx-(fx-st.x)*ns/st.s; st.y=cy-(cy-st.y)*ns/st.s; st.s=ns; draw(); };
+  let drag=null; cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,sx:st.x,sy:st.y}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',e=>{ if(!drag) return; const k=FW/cv.getBoundingClientRect().width; const dx=(e.clientX-drag.x)*k; st.x=drag.sx+(st.flip?-dx:dx); st.y=drag.sy+(e.clientY-drag.y)*k; draw(); });
+  cv.addEventListener('pointerup',()=>drag=null);
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(st.s*(e.deltaY<0?1.06:1/1.06),FW/2,FH/2); },{passive:false});
+  zz.oninput=()=>zoomAt(base*zz.value/100,FW/2,FH/2);
+  $('cr-auto').onclick=()=>{ st={...autoPlace(img,box),flip:st.flip}; draw(); };
+  $('cr-flip').onclick=()=>{ st.flip=!st.flip; draw(); };
+  $('cr-reset').onclick=()=>{ st={...st0}; draw(); };
+  draw(); }
+
+/* ---------------- reviews (shown on the site) ---------------- */
+function reviewsEditor(){ let L=structuredClone(data.settings.reviews||[]);
+  const row=(r,k)=>`<div class="rv-row" data-k="${k}"><div class="g2"><input class="in" data-r="name" placeholder="Name" value="${esc(r.name||'')}"><input class="in" data-r="where" placeholder="Town (optional)" value="${esc(r.where||'')}"></div>
+    <div class="rv-st" data-r="stars">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=(r.stars||5)?'on':''}">★</button>`).join('')}<span class="sp"></span><label class="tog sm" title="Show on site"><input type="checkbox" data-r="show" ${r.hidden?'':'checked'}><i></i></label><button type="button" class="btn sm danger" data-r="del">Remove</button></div>
+    <textarea class="in" data-r="text" rows="2" placeholder="What they said (copy it from WhatsApp)">${esc(r.text||'')}</textarea></div>`;
+  const paint=()=>{ $('rv-list').innerHTML=L.length?L.map(row).join(''):'<p class="lead" style="text-align:center;padding:14px 0">No reviews yet. When a customer sends one on WhatsApp, tap <b>Add review</b> and paste it in.</p>'; };
+  modal(`<h3>Reviews</h3><p class="lead">Customers send reviews to your WhatsApp after ordering. Add the ones you want here — they show in “The CULT says” on the home page after you publish.</p>
+    <div class="mb"><div id="rv-list"></div><button class="btn" id="rv-add" type="button">+ Add review</button></div>
+    <div class="mf"><button class="btn" data-x>Cancel</button><button class="btn pri" data-ok>Save</button></div>`,()=>{
+      data.settings.reviews=L.filter(r=>(r.text||'').trim()).map(r=>({name:(r.name||'').trim(),where:(r.where||'').trim(),stars:r.stars||5,text:r.text.trim(),...(r.hidden?{hidden:true}:{})}));
+      changed(); toast('Reviews saved — publish to put them live'); });
+  paint();
+  $('rv-add').onclick=()=>{ L.unshift({name:'',stars:5,text:''}); paint(); const t=$('rv-list').querySelector('textarea'); t&&t.focus(); };
+  $('rv-list').addEventListener('input',e=>{ const k=e.target.closest('[data-k]'); if(!k) return; const r=L[+k.dataset.k], f=e.target.dataset.r; if(f==='name'||f==='where'||f==='text') r[f]=e.target.value; if(f==='show') r.hidden=!e.target.checked; });
+  $('rv-list').addEventListener('click',e=>{ const k=e.target.closest('[data-k]'); if(!k) return; const r=L[+k.dataset.k];
+    const s=e.target.closest('[data-n]'); if(s){ r.stars=+s.dataset.n; paint(); return; }
+    if(e.target.closest('[data-r="del"]')){ L.splice(+k.dataset.k,1); paint(); } }); }
+$('b-reviews').onclick=reviewsEditor;
+
 /* ---------------- CSV ---------------- */
-const COLS=['id','brand','model','name','colourway','price','sizes','sold_out','on_sale','new_release','visible','description','images','background'];
+const COLS=['id','brand','model','name','colourway','price','sizes','sold_out','on_sale','new_release','trending','visible','description','images','background'];
 function toCSV(){ const q=v=>{ v=String(v??''); return /[",\n;]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
-  return '﻿'+[COLS.join(','),...data.products.map(p=>[p.id,p.brand,p.model,p.name,p.colourway,p.price,p.sizes.join(' '),p.soldOut.join(' '),p.onSale?'yes':'no',p.newRelease?'yes':'no',p.hidden?'no':'yes',p.desc,p.images.join(' '),BGN[p.bg].toLowerCase()].map(q).join(','))].join('\r\n'); }
+  return '﻿'+[COLS.join(','),...data.products.map(p=>[p.id,p.brand,p.model,p.name,p.colourway,p.price,p.sizes.join(' '),p.soldOut.join(' '),p.onSale?'yes':'no',p.newRelease?'yes':'no',p.trending?'yes':'no',p.hidden?'no':'yes',p.desc,p.images.join(' '),BGN[p.bg].toLowerCase()].map(q).join(','))].join('\r\n'); }
 function parseCSV(t){ t=t.replace(/^﻿/,''); const sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';
   const rows=[]; let row=[], f='', q=false;
   for(let i=0;i<t.length;i++){ const c=t[i];
@@ -787,7 +883,7 @@ function importCSV(text){
     if(g('price')!==undefined&&g('price')!=='') p.price=Math.max(0,Math.round(+String(g('price')).replace(/[^\d.]/g,'')||0));
     if(g('sizes')!==undefined) p.sizes=sortSizes(g('sizes').split(/[\s,;|]+/).filter(Boolean));
     if(g('sold_out')!==undefined) p.soldOut=sortSizes(g('sold_out').split(/[\s,;|]+/).filter(s=>s&&p.sizes.includes(s)));
-    if(g('on_sale')!==undefined) p.onSale=yes(g('on_sale')); if(g('new_release')!==undefined) p.newRelease=yes(g('new_release'));
+    if(g('on_sale')!==undefined) p.onSale=yes(g('on_sale')); if(g('new_release')!==undefined) p.newRelease=yes(g('new_release')); if(g('trending')!==undefined) p.trending=yes(g('trending'));
     if(g('visible')!==undefined) p.hidden=!yes(g('visible'));
     if(g('images')!==undefined&&g('images')) p.images=g('images').split(/\s+/).filter(Boolean);
     if(g('background')!==undefined){ const v=g('background').toLowerCase(); p.bg=/^(transparent|clear)$/.test(v)?'clear':/^white$/.test(v)?'white':'auto'; }
