@@ -768,7 +768,7 @@ $('b-brands').onclick=()=>{
         <div class="br-tile${b.tileBg==='white'?' wbg':''}">${b.tile?`<img src="${esc(imgURL(b.tile))}" alt="">`:'<em>Site default</em>'}</div>
         <div class="br-tacts"><button type="button" class="btn sm" data-a="tup">Upload photo</button>
           ${sh.length?`<select class="in br-pick" data-a="tpick"><option value="">Use a shoe’s photo…</option>${sh.map(p=>`<option value="${esc(p.images[0])}"${b.tile===p.images[0]?' selected':''}>${esc(p.name+(p.colourway?' '+p.colourway:''))}</option>`).join('')}</select>`:''}
-          ${b.tile?'<button type="button" class="btn sm" data-a="treset">Use default</button>':''}</div>
+          ${b.tile?'<button type="button" class="btn sm" data-a="tfit" title="Trim and size it like every other shoe">✨ Auto-fit</button><button type="button" class="btn sm" data-a="tflip" title="Flip left / right">⇋ Flip</button><button type="button" class="btn sm" data-a="treset">Use default</button>':''}</div>
         <div class="bg-pick"><span class="bg-l">Tile background</span><div class="seg"><button type="button" data-a="tbg" data-v="clear" class="${b.tileBg==='white'?'':'on'}">Transparent</button><button type="button" data-a="tbg" data-v="white" class="${b.tileBg==='white'?'on':''}">White</button></div></div></div>
       <label class="f"><span>Subtitle on the brand page</span><input class="in" data-a="sub" value="${esc(b.sub||'')}" placeholder="e.g. The ${esc(b.name)} edit" maxlength="60"></label>
       <label class="f"><span>Description on the brand page</span><textarea class="in" data-a="intro" rows="3" maxlength="300" placeholder="e.g. Hand-picked ${esc(b.name)} pairs for the CULT store.">${esc(b.intro||'')}</textarea></label>
@@ -780,9 +780,13 @@ $('b-brands').onclick=()=>{
     if(a==='models') open=open===i?-1:i;
     if(a==='tbg') tmp[i].tileBg=b.dataset.v==='white'?'white':'';
     if(a==='treset') delete tmp[i].tile;
+    if((a==='tfit'||a==='tflip')&&tmp[i].tile){ const p={id:'brand-'+slug(tmp[i].name),images:[tmp[i].tile]}; b.disabled=true; b.textContent=a==='tfit'?'Fitting…':'Flipping…';
+      (async()=>{ try{ await fitPhoto(p,0,a==='tfit'?{auto:true}:{flipOnly:true}); tmp[i].tile=p.images[0]; toast(a==='tfit'?'Tile fitted — save brands to keep it':'Tile flipped — save brands to keep it'); }catch(err){ toast('Couldn’t process that photo',true); } paint(); })(); return; }
     if(a==='tup'){ const fi=document.createElement('input'); fi.type='file'; fi.accept='image/*';
       fi.onchange=async()=>{ const f=fi.files[0]; if(!f) return; try{ const r=await processImage(f); const path=`images/brand-${slug(tmp[i].name)}-${Date.now().toString(36)}.${r.ext}`;
-          await putBlob(path,r.blob); urls.set(path,URL.createObjectURL(r.blob)); tmp[i].tile=path; paint(); toast('Tile photo added — save brands to keep it'); }
+          await putBlob(path,r.blob); urls.set(path,URL.createObjectURL(r.blob)); tmp[i].tile=path;
+          try{ const p={id:'brand-'+slug(tmp[i].name),images:[path]}; await fitPhoto(p,0,{auto:true}); tmp[i].tile=p.images[0]; }catch(e){}
+          paint(); toast('Tile photo added and auto-fitted — save brands to keep it'); }
         catch(err){ err&&err.message==='heic'?photoHelp([f.name],[]):toast('Couldn’t read that photo',true); } };
       fi.click(); return; }
     if(a==='del'){ const n=cnt(tmp[i]._o||tmp[i].name); if(n&&!confirm(`${tmp[i].name} has ${n} shoe${n>1?'s':''}. They’ll stay in your list under “No brand” and won’t show on a brand page. Remove the brand?`)) return; tmp.splice(i,1); open=-1; }
@@ -790,7 +794,8 @@ $('b-brands').onclick=()=>{
   $('br-list').addEventListener('input',e=>{ const r=e.target.closest('.br-row'); if(!r) return; const t=tmp[+r.dataset.i];
     if(e.target.dataset.a==='name') t.name=e.target.value; if(e.target.dataset.a==='makes') t.makes=e.target.value.split('\n');
     if(e.target.dataset.a==='sub') t.sub=e.target.value; if(e.target.dataset.a==='intro') t.intro=e.target.value; });
-  $('br-list').addEventListener('change',e=>{ if(e.target.dataset.a!=='tpick') return; const r=e.target.closest('.br-row'); const t=tmp[+r.dataset.i]; if(e.target.value){ t.tile=e.target.value; paint(); } });
+  $('br-list').addEventListener('change',e=>{ if(e.target.dataset.a!=='tpick') return; const r=e.target.closest('.br-row'); const t=tmp[+r.dataset.i]; if(e.target.value){ const src=e.target.value; t.tile=src; paint();
+    (async()=>{ try{ const p={id:'brand-'+slug(t.name),images:[src]}; await fitPhoto(p,0,{auto:true}); if(t.tile===src){ t.tile=p.images[0]; paint(); } }catch(err){} })(); } });
   const add=()=>{ const v=$('br-new').value.trim(); if(!v) return; if(tmp.some(b=>b.name.toLowerCase()===v.toLowerCase())){ toast('That brand is already there',true); return; }
     tmp.push({name:v,makes:[],_o:null}); open=tmp.length-1; $('br-new').value=''; paint(); toast(`Added ${v} — add its models, then save`); };
   $('br-addb').onclick=add; $('br-new').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } });
