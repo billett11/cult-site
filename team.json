@@ -1,0 +1,19 @@
+{
+ "v": 1,
+ "members": [
+  {
+   "u": "lyle",
+   "name": "Lyle Billett",
+   "role": "owner",
+   "added": "2026-12-10T01:46:46.263Z",
+   "salt": "bPaHEVc2y1f0Hqzedc8u/Q==",
+   "iter": 310000,
+   "iv": "RzDzbh6TGYk5avif",
+   "ct": "kv8/xRsNRM1OgkQygMdn0ylJfAa9Zkd9wR/e/tj3jdvoAP89ud3MBwMBVdDbIjDJ"
+  }
+ ],
+ "gh": {
+  "iv": "yZ4mp02S4vZiUoKq",
+  "ct": "j31DbwD9UWhKRJ/PfRlmzkByAwWJIgoCnflp8ABAcF3nw0Ejkt1rddW380CtYe8jJp/uW/v6abUxE0d+yfr6na8MruGfAvrXfwPnDB9eBGrisPShjexWHubtBVKO764cOtkbO4Azs32I1X+tPxUqNQg65Z9dpy5B/KKYTln0Y/dBZla/bNWvE8B+Ga9RnI/0rxiC/Y5M"
+ }
+}
