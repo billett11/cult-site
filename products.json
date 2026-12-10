@@ -90,7 +90,8 @@
      "GT-2160",
      "Gel-NYC",
      "Gel-Nimbus"
-    ]
+    ],
+    "tile": "images/brand-asics-mxgwrpcr.webp"
    },
    {
     "name": "Converse",
@@ -101,7 +102,8 @@
      "One Star",
      "Weapon",
      "Run Star Hike"
-    ]
+    ],
+    "tile": "images/brand-converse-mxgwx2f2.webp"
    },
    {
     "name": "Vans",
@@ -112,7 +114,8 @@
      "Slip-On",
      "Sk8-Hi",
      "Knu Skool"
-    ]
+    ],
+    "tile": "images/brand-vans-mxgwz6ex.webp"
    }
   ],
   "reviews": []
@@ -4243,5 +4246,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-10T01:30:25.332Z"
+ "updated": "2026-12-10T02:04:56.472Z"
 }
