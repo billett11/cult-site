@@ -9,7 +9,7 @@
   },
   "freeOver": null,
   "deliveryFee": null,
-  "returnsDays": 7,
+  "returnsDays": 0,
   "brands": [
    {
     "name": "Nike",
@@ -51,7 +51,8 @@
      "327",
      "9060",
      "1000"
-    ]
+    ],
+    "tile": "images/nb-9060-triple-black-fit-mxguyvck0.webp"
    },
    {
     "name": "Adidas",
@@ -4242,5 +4243,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-10T01:19:07.846Z"
+ "updated": "2026-12-10T01:30:25.332Z"
 }
