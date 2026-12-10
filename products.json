@@ -16,7 +16,6 @@
     "makes": [
      "Air Force 1",
      "Dunk",
-     "Air Jordan 1 High OG",
      "Air Max 1",
      "Air Max 90",
      "Air Max 95",
@@ -66,7 +65,8 @@
      "Forum",
      "Campus",
      "Ultraboost"
-    ]
+    ],
+    "tile": "images/adi-samba-cloud-white-core-black-fit-mxguxefe0.webp"
    },
    {
     "name": "Puma",
@@ -77,7 +77,8 @@
      "Palermo",
      "Speedcat",
      "RS-X"
-    ]
+    ],
+    "tile": "images/puma-suede-xl-black-white-fit-mxgv3xtu0.webp"
    },
    {
     "name": "ASICS",
@@ -88,16 +89,6 @@
      "GT-2160",
      "Gel-NYC",
      "Gel-Nimbus"
-    ]
-   },
-   {
-    "name": "Salomon",
-    "makes": [
-     "XT-6",
-     "XT-4",
-     "Speedcross",
-     "ACS Pro",
-     "XA Pro 3D"
     ]
    },
    {
@@ -120,16 +111,6 @@
      "Slip-On",
      "Sk8-Hi",
      "Knu Skool"
-    ]
-   },
-   {
-    "name": "Under Armour",
-    "makes": [
-     "Curry",
-     "HOVR Phantom",
-     "Charged Assert",
-     "Project Rock",
-     "Flow Velociti"
     ]
    }
   ],
@@ -4261,5 +4242,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-10T01:14:29.777Z"
+ "updated": "2026-12-10T01:19:07.846Z"
 }
