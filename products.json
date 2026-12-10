@@ -560,7 +560,7 @@
    ],
    "onSale": false,
    "newRelease": false,
-   "trending": false,
+   "trending": true,
    "hidden": false,
    "desc": "Nike Dunk Low \"Panda\".",
    "bg": "auto"
@@ -743,8 +743,8 @@
     "images/adi-samba-cloud-white-core-black-fit-mxguxefe0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
-   "trending": false,
+   "newRelease": true,
+   "trending": true,
    "hidden": false,
    "desc": "Adidas Samba \"Cloud White Core Black\".",
    "bg": "auto"
@@ -1323,8 +1323,8 @@
     "images/adi-campus-core-black-fit-mxgv0nfn0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
-   "trending": false,
+   "newRelease": true,
+   "trending": true,
    "hidden": false,
    "desc": "Adidas Campus 00s \"Core Black\".",
    "bg": "auto"
@@ -3693,8 +3693,8 @@
     "images/puma-suede-xl-black-white-fit-mxgv3xtu0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
-   "trending": false,
+   "newRelease": true,
+   "trending": true,
    "hidden": false,
    "desc": "Puma Suede XL \"Black White\".",
    "bg": "auto"
@@ -4246,5 +4246,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-10T02:13:39.905Z"
+ "updated": "2026-12-10T02:16:43.177Z"
 }
