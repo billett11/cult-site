@@ -143,7 +143,7 @@
     "images/air-jordan-4-black-cat-fit-mxgu3an40.webp"
    ],
    "onSale": false,
-   "newRelease": false,
+   "newRelease": true,
    "trending": false,
    "hidden": false,
    "desc": "",
@@ -202,7 +202,7 @@
    ],
    "onSale": false,
    "newRelease": true,
-   "trending": false,
+   "trending": true,
    "hidden": false,
    "desc": "Air Jordan 4 \"Military Black\".",
    "bg": "clear"
@@ -399,8 +399,8 @@
     "images/aj1-high-university-blue-fit-mxgulhym0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
-   "trending": false,
+   "newRelease": true,
+   "trending": true,
    "hidden": false,
    "desc": "Air Jordan 1 High OG \"University Blue\".",
    "bg": "auto"
@@ -455,8 +455,8 @@
     "images/aj1-high-black-white-fit-mxmcgk9v0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
-   "trending": false,
+   "newRelease": true,
+   "trending": true,
    "hidden": false,
    "desc": "Air Jordan 1 High OG \"Black White\".",
    "bg": "auto"
@@ -595,7 +595,7 @@
     "images/nike-dunk-grey-fog-fit-mxme0h4o0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
+   "newRelease": true,
    "trending": false,
    "hidden": false,
    "desc": "Nike Dunk Low \"Grey Fog\".",
@@ -1278,7 +1278,7 @@
    ],
    "onSale": false,
    "newRelease": true,
-   "trending": false,
+   "trending": true,
    "hidden": false,
    "desc": "Nike Air Force 1 '07 \"Triple White\".",
    "bg": "auto"
@@ -1305,8 +1305,8 @@
     "images/nike-af1-triple-black-fit-mxgr23s80.webp"
    ],
    "onSale": false,
-   "newRelease": true,
-   "trending": false,
+   "newRelease": false,
+   "trending": true,
    "hidden": false,
    "desc": "Nike Air Force 1 '07 \"Triple Black\".",
    "bg": "auto"
@@ -1361,7 +1361,7 @@
     "images/adi-campus-grey-three-fit-mxmd1wff0.webp"
    ],
    "onSale": false,
-   "newRelease": false,
+   "newRelease": true,
    "trending": false,
    "hidden": false,
    "desc": "Adidas Campus 00s \"Grey Three\".",
@@ -4274,5 +4274,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-13T22:05:25.207Z"
+ "updated": "2026-12-13T23:02:56.773Z"
 }
