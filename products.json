@@ -73,6 +73,7 @@
     "name": "Puma",
     "makes": [
      "Suede Classic",
+     "Catch SD",
      "Suede XL",
      "Clyde",
      "Palermo",
@@ -121,6 +122,34 @@
   "reviews": []
  },
  "products": [
+  {
+   "id": "new-shoe",
+   "brand": "Puma",
+   "model": "Catch SD",
+   "name": "Puma Catch SD",
+   "colourway": "Grey White",
+   "price": 0,
+   "sizes": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "soldOut": [],
+   "images": [
+    "images/new-shoe-fit-mxnpmjdk0.webp"
+   ],
+   "onSale": false,
+   "newRelease": true,
+   "trending": false,
+   "hidden": false,
+   "desc": "",
+   "bg": "auto"
+  },
   {
    "id": "air-jordan-4-black-cat",
    "brand": "Jordan",
@@ -4274,5 +4303,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-13T23:02:56.773Z"
+ "updated": "2026-12-14T20:13:41.087Z"
 }
