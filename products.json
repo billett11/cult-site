@@ -198,7 +198,7 @@
    "soldOut": [],
    "images": [
     "images/aj4-pine-green-fit-mxgsjykd0.webp",
-    "images/aj4-pine-green-flip-mxgsjff21.webp"
+    "images/aj4-pine-green-flip-mxnpx7kp1.webp"
    ],
    "onSale": false,
    "newRelease": true,
@@ -648,11 +648,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-dunk-syracuse-fit-mxnt441c0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Nike Dunk Low \"Syracuse\".",
    "bg": "auto"
   },
@@ -674,11 +676,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-dunk-university-blue-fit-mxnt5cpy0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Nike Dunk Low \"University Blue\".",
    "bg": "auto"
   },
@@ -700,11 +704,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-dunk-brown-white-fit-mxntjc5l0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Nike Dunk Low \"Brown White\".",
    "bg": "auto"
   },
@@ -726,11 +732,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-dunk-pink-red-fit-mxntldoc0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Nike Dunk Low \"Pink Red\".",
    "bg": "auto"
   },
@@ -752,11 +760,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/nike-dunk-mocha-fit-mxntohum0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Nike Dunk Low \"Mocha\".",
    "bg": "auto"
   },
@@ -2056,11 +2066,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj11-bred-fit-mxnq1s220.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 11 \"Bred\".",
    "bg": "auto"
   },
@@ -2082,11 +2094,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj11-space-jam-fit-mxnq0sti0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 11 \"Space Jam\".",
    "bg": "auto"
   },
@@ -2108,11 +2122,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj3-white-cement-reimagined-fit-mxnq2wp70.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 3 \"White Cement Reimagined\".",
    "bg": "auto"
   },
@@ -2134,11 +2150,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj3-black-cat-fit-mxnqpl3g0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 3 \"Black Cat\".",
    "bg": "auto"
   },
@@ -2160,11 +2178,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj3-unc-fit-mxnqqwt10.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 3 \"UNC\".",
    "bg": "auto"
   },
@@ -2186,11 +2206,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj3-fire-red-fit-mxnqvmej0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 3 \"Fire Red\".",
    "bg": "auto"
   },
@@ -2212,11 +2234,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj3-black-cement-fit-mxnqwuck0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 3 \"Black Cement\".",
    "bg": "auto"
   },
@@ -3852,11 +3876,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj5-fire-red-fit-mxnrs7sr0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 5 \"Fire Red\".",
    "bg": "auto"
   },
@@ -3878,11 +3904,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj5-black-metallic-fit-mxnrvvx30.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 5 \"Black Metallic\".",
    "bg": "auto"
   },
@@ -3904,11 +3932,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj5-satin-grey-fit-mxns3eau0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 5 \"Satin Grey\".",
    "bg": "auto"
   },
@@ -3930,11 +3960,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj5-white-fit-mxns4ul50.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 5 \"White\".",
    "bg": "auto"
   },
@@ -3956,11 +3988,13 @@
     "10"
    ],
    "soldOut": [],
-   "images": [],
+   "images": [
+    "images/aj5-grape-fit-mxns66br0.webp"
+   ],
    "onSale": false,
    "newRelease": false,
    "trending": false,
-   "hidden": true,
+   "hidden": false,
    "desc": "Air Jordan 5 \"Grape\".",
    "bg": "auto"
   },
@@ -4303,5 +4337,5 @@
    "bg": "auto"
   }
  ],
- "updated": "2026-12-14T20:13:41.087Z"
+ "updated": "2026-12-14T23:01:34.672Z"
 }
